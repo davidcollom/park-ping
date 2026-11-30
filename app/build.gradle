@@ -1,4 +1,17 @@
 plugins { id 'com.android.application' }
+
+// Lint resolves its tool dependencies separately from the Gradle plugin classpath.
+dependencies {
+    constraints {
+        androidLintTool 'com.google.guava:guava:33.7.2-jre'
+        androidLintTool 'org.apache.commons:commons-lang3:3.18.0'
+        androidLintTool 'org.apache.httpcomponents:httpclient:4.5.13'
+        androidLintTool 'org.bouncycastle:bcprov-jdk18on:1.85'
+        androidLintTool 'org.bouncycastle:bcpkix-jdk18on:1.85'
+        androidLintTool 'org.bouncycastle:bcutil-jdk18on:1.85'
+    }
+}
+
 def releaseVersionCode = (System.getenv('PARKPING_VERSION_CODE') ?: '1').toInteger()
 def releaseVersionName = System.getenv('PARKPING_VERSION_NAME') ?: '0.1.0'
 def uploadSigningValues = [
